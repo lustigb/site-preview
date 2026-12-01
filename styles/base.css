@@ -544,3 +544,21 @@ body:has(#projgrid) .people-controls { margin-bottom: 18px; }
   main.cv .cv-pubs li { margin-bottom: 0.35em; }
   main.cv h2.section-title { break-after: avoid; }
 }
+
+/* key list on explore-replay-data.html */
+.dc-section table.keys { border-collapse: collapse; margin: 6px 0; }
+.dc-section table.keys td { padding: 3px 14px 3px 0; vertical-align: top; }
+.dc-section table.keys td:first-child { font-family: var(--font-ui); font-weight: 600; white-space: nowrap; }
+.dc-figure.narrow { width: fit-content; max-width: 100%; }   /* small 2-frame flips on explore-replay-data.html */
+.dc-figure.narrow img { width: auto; max-width: min(420px, 100%); }
+/* contents + feature index on explore-replay-data.html */
+.explore-toc ol { margin: 6px 0 8px; padding-left: 1.2em; line-height: 1.8; }
+.explore-toc .feature-index { line-height: 1.9; }
+.dc [id] { scroll-margin-top: 16px; }
+.fig-row { display: flex; gap: 16px; align-items: flex-start; }   /* side-by-side small figures (share the row) */
+.fig-row > .dc-figure.narrow { flex: 1 1 0; min-width: 0; width: auto; }
+.fig-row > .dc-figure.narrow img { width: 100%; max-width: 420px; }
+@media (max-width: 560px) { .fig-row { flex-direction: column; } }
+/* explore page captions: a distinct footer under each image (divider + tinted band), this page only */
+.dc:has(.explore-toc) .dc-figure figcaption { border-top: 2px solid var(--line); background: var(--bg); padding: 10px 14px 12px;
+  font-family: var(--font-ui); font-size: 0.9rem; line-height: 1.5; color: var(--ink); }

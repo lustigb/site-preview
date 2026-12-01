@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<style>.wip-note{font-family:var(--font-ui);font-size:.85rem;color:#8a6d0b;background:#fbeec2;border:1px solid #e3c86a;border-radius:var(--radius);padding:6px 12px;margin:18px 0 0;display:inline-block;grid-column:1/-1;justify-self:start}.soon-link{color:inherit}.soon-link .soon-tag{font-family:var(--font-ui);font-size:.75rem;color:var(--muted)}</style><base href="../"><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore the real data · Brian Lustig</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Fraunces:opsz,wght@9..144,400;9..144,700&display=swap">
+<link rel="stylesheet" href="styles/base.css?v=1c78f9ed">
+<link id="theme" rel="stylesheet" href="styles/a-notebook.css?v=a922740d">
+</head>
+<body>
+
+<div class="header-bar">
+<header class="site-header">
+  <a class="wordmark" href="live/index.html">Brian Sciences</a>
+  <nav>
+    <a href="live/research.html">Research</a>
+    <a href="live/projects.html">Projects</a>
+    <a href="live/about.html">About</a>
+  </nav>
+</header>
+</div>
+
+<main class="dc">
+<p class="wip-note">This page is still being written.</p>
+  <section class="page-head">
+    <p class="meta"><a href="live/paper-lustig2025-replay.html">← Signatures of remote planning in hippocampal replay</a></p>
+    <h1>Explore the real data</h1>
+    <div class="paper-links"><a class="to-official" href="https://briansciences.com/tadsbrowser/">Launch the browser</a></div>
+    <p class="meta">Works best on a laptop or desktop. The first load downloads about 9 MB. The guide below shows what everything does.</p>
+  </section>
+
+  <nav class="dc-section explore-toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#browse">What you can browse</a></li>
+      <li><a href="#parts">The parts</a></li>
+      <li><a href="#arranging">Arranging the windows</a></li>
+      <li><a href="#moving">Moving through time</a></li>
+      <li><a href="#zooming">Zooming</a></li>
+      <li><a href="#decoding">Decoding views: instant, range and lock</a></li>
+      <li><a href="#toggles">Switching things on and off</a></li>
+      <li><a href="#replays">The marked replays</a></li>
+      <li><a href="#keys">Keys</a></li>
+    </ol>
+    <p class="feature-index"><b>Jump to a feature:</b>
+      <a href="#windows">the windows</a> · <a href="#reticle">reticle</a> · <a href="#resize">resize / collapse</a> ·
+      <a href="#panels">panels menu</a> · <a href="#rearrange">rearrange</a> · <a href="#arrow-keys">← → and 1 2 3</a> ·
+      <a href="#click-drag">click / drag</a> · <a href="#slider">slider</a> · <a href="#zoom-range">Z X A</a> ·
+      <a href="#zoom-reticle">↑ ↓</a> · <a href="#instant-range">instant vs range (O)</a> · <a href="#lock">lock (L) + Space</a> ·
+      <a href="#true-position">R</a> · <a href="#marks">G</a> · <a href="#video-dot">D</a> · <a href="#vid">vid</a> ·
+      <a href="#per-map">C</a> · <a href="#context-wheels">Shift + W</a> · <a href="#replay-jumps">N / B</a></p>
+  </nav>
+
+  <section class="dc-section" id="browse">
+    <h2>1. What you can browse</h2>
+    <p class="meta"><i>A short description of the session is coming soon.</i></p>
+    <p>One full recording session (rat TinyTim, 61 minutes, 100 laps of the three-arm delayed sequence task):</p>
+    <ul>
+      <li>Spike times of 315 hippocampal units, and the multi-unit activity</li>
+      <li>The LFP</li>
+      <li>The overhead behavior video, synced to the recording, with the tracked position</li>
+      <li>Bayesian decoding of position, linear and 2D, computed live in the browser</li>
+      <li>49 replays marked by hand, each with its quality scores</li>
+    </ul>
+  </section>
+
+  <section class="dc-section">
+    <figure class="dc-figure"><img src="media/explore_overview.jpg" alt="The whole browser during a marked replay, with each window labeled" loading="lazy">
+      <figcaption>The whole browser during a marked replay, with each window labeled.</figcaption></figure>
+  </section>
+
+  <section class="dc-section" id="parts">
+    <h2>2. The parts</h2>
+    <figure id="windows" class="dc-figure"><img src="media/guide_parts_top.jpg" alt="The top row of windows, labeled" loading="lazy">
+      <figcaption>The top row: <b>now</b> (where you are and every setting), the <b>behavior video</b>, the <b>ref window</b> (the decoded peak at the reticle center), the <b>zoom window</b> (the decode inside the reticle) and <b>zoom 2d</b> (the decode at the reticle center, on the maze).</figcaption></figure>
+    <figure class="dc-figure"><img src="media/guide_parts_bottom.jpg" alt="The bottom strips, labeled" loading="lazy">
+      <figcaption>The bottom: spikes of all 315 units, multi-unit activity, the LFP, the linear decode and the running speed, all over the same stretch of time (the range). Under them, the whole session and the slider.</figcaption></figure>
+    <figure id="reticle" class="dc-figure"><img src="media/guide_parts_link.jpg" alt="Lines linking the reticle on the linear decode to the zoom window, zoom 2d and ref window" loading="lazy">
+      <figcaption>How they link: the <b>reticle</b> (black box on the bottom strips) is exactly what the <b>zoom window</b> shows. Its <b>center</b> (pink dotted line) is the single 20 ms bin shown in <b>zoom 2d</b> and the <b>ref window</b>.</figcaption></figure>
+  </section>
+
+  <section class="dc-section" id="arranging">
+    <h2>3. Arranging the windows</h2>
+    <figure id="resize" class="dc-figure"><img src="media/guide_layout_resize.gif" alt="Animation: dragging the gray handles resizes the strips and the top row; the minus button collapses a strip" loading="lazy">
+      <figcaption>Drag the <b>gray handles</b> between windows to resize them (here a strip, then the whole top row). The <b>–</b> button next to a title collapses that window; <b>+</b> opens it again.</figcaption></figure>
+    <figure id="panels" class="dc-figure"><img src="media/guide_layout_panels.gif" alt="Animation: the panels menu removes and restores strips" loading="lazy">
+      <figcaption><b>panels ▾</b> removes windows completely (here the raster, LFP and speed) and brings them back. <b>reset layout</b> in the same menu restores the default.</figcaption></figure>
+    <figure id="rearrange" class="dc-figure"><img src="media/guide_layout_move.gif" alt="Animation: dragging a title tag moves the window" loading="lazy">
+      <figcaption>Drag a window by its <b>title tag</b> to move it: here MUA moves above the raster, and zoom 2d moves to the left. Top windows move among themselves, bottom strips among themselves.</figcaption></figure>
+  </section>
+
+  <section class="dc-section" id="moving">
+    <h2>4. Moving through time</h2>
+    <figure id="arrow-keys" class="dc-figure"><img src="media/guide_move_keys.gif" alt="Animation: arrow-key steps move the reticle and every window follows" loading="lazy">
+      <figcaption><b>← →</b> move the reticle; every window follows. <b>1 2 3</b> set the step to 5, 100 or 500 ms (100 ms here).</figcaption></figure>
+    <figure id="click-drag" class="dc-figure"><img src="media/guide_move_drag.gif" alt="Animation: dragging on the linear decode moves the reticle" loading="lazy">
+      <figcaption>Click or drag anywhere on the bottom strips to put the reticle there.</figcaption></figure>
+    <figure id="slider" class="dc-figure"><img src="media/guide_move_slider.gif" alt="Animation: dragging the slider moves the shown range through the session" loading="lazy">
+      <figcaption>The <b>slider</b> moves the whole range through the session; the reticle rides along. Clicking the whole-session strip jumps there.</figcaption></figure>
+  </section>
+
+  <section class="dc-section" id="zooming">
+    <h2>5. Zooming</h2>
+    <figure id="zoom-range" class="dc-figure"><img src="media/guide_zoom_range.gif" alt="Animation: Z zooms the bottom strips from minutes down to seconds" loading="lazy">
+      <figcaption><b>Z</b> zooms the bottom range in (down to 1 s), <b>X</b> zooms out (up to the whole session), <b>A</b> goes back to 150 s.</figcaption></figure>
+    <figure id="zoom-reticle" class="dc-figure"><img src="media/guide_zoom_reticle.gif" alt="Animation: the reticle widens and narrows, and the zoom window follows" loading="lazy">
+      <figcaption><b>↑ ↓</b> widen and narrow the reticle, and with it the zoom window.</figcaption></figure>
+  </section>
+
+  <section class="dc-section" id="decoding">
+    <h2>6. Decoding views: instant, range and lock</h2>
+    <figure id="instant-range" class="dc-figure"><img src="media/guide_o_story.gif" alt="Animation: stepping along a run in instant mode, pressing O for range mode, then widening and narrowing the reticle" loading="lazy">
+      <figcaption>Stepping slowly along a run in <b>instant</b> mode (the default): zoom 2d and the ref window show only the 20 ms bin at the reticle center, so the decode follows the rat. Then <b>O</b> switches to <b>range</b>: zoom 2d keeps every bin in the reticle and colors it by its time (blue = earliest, red = latest), and the zoom window is colored the same way. Widening and narrowing the reticle (<b>↑ ↓</b>) shows that the colors are time inside the reticle.</figcaption></figure>
+    <figure id="lock" class="dc-figure"><img src="media/guide_lock_move.gif" alt="Animation: lock mode, the reticle frozen in orange while the cursor moves inside it" loading="lazy">
+      <figcaption><b>Lock</b> (press <b>L</b>): the reticle freezes (orange) and <b>← →</b> move a cursor inside it instead. Zoom 2d and the ref window follow the cursor. <b>Space</b> plays the locked window from its start; <b>L</b> again unlocks.</figcaption></figure>
+    <figure id="locked-replay" class="dc-figure"><img src="media/explore_replay_instant.gif" alt="Animation: instant mode, stepping through a locked replay one bin at a time" loading="lazy">
+      <figcaption>Locked on a replay, in instant mode: stepping through it 5 ms at a time, the decode hops out along the left arm.</figcaption></figure>
+    <figure class="dc-figure"><img src="media/explore_replay.gif" alt="Animation: range mode, the same locked replay building up as a trail colored by time" loading="lazy">
+      <figcaption>The same replay in range mode: while locked, the trail builds up from the start of the window to the cursor, colored by time. 5 ms per frame, about 13 times slower than real time.</figcaption></figure>
+  </section>
+
+  <section class="dc-section" id="toggles">
+    <h2>7. Switching things on and off</h2>
+    <figure id="true-position" class="dc-figure"><img src="media/guide_toggle_r.gif" alt="Animation: R switches the true position on and off" loading="lazy">
+      <figcaption><b>R</b>: the true position (magenta) on the video, in the zoom window, and as a path in zoom 2d (range mode).</figcaption></figure>
+    <figure id="marks" class="dc-figure"><img src="media/guide_toggle_g.gif" alt="Animation: G shows and hides the marked replays" loading="lazy">
+      <figcaption><b>G</b>: show or hide the marked replays (blue).</figcaption></figure>
+    <div class="fig-row">
+    <figure id="video-dot" class="dc-figure narrow"><img src="media/guide_toggle_d.gif" alt="Animation: D switches the decoded peak dot on the video" loading="lazy">
+      <figcaption><b>D</b>: the decoded peak (cyan dot) on the behavior video.</figcaption></figure>
+    <figure id="vid" class="dc-figure narrow"><img src="media/guide_toggle_vid.gif" alt="Animation: the vid checkbox draws zoom 2d on the behavior video" loading="lazy">
+      <figcaption><b>vid</b> (checkbox): draw zoom 2d or the ref window on the behavior video instead of the maze.</figcaption></figure>
+    </div>
+    <figure id="per-map" class="dc-figure"><img src="media/guide_toggle_c.gif" alt="Animation: C switches to decoding each map separately" loading="lazy">
+      <figcaption><b>C</b>: decode each part of the maze on its own and scale each one 0 to 0.1.</figcaption></figure>
+    <figure id="context-wheels" class="dc-figure"><img src="media/guide_toggle_w.gif" alt="Animation: Shift+W switches to three context wheel maps" loading="lazy">
+      <figcaption><b>Shift + W</b>: three wheel maps, one for each arm visited before the wheel run, instead of one.</figcaption></figure>
+  </section>
+
+  <section class="dc-section" id="replays">
+    <h2>8. The marked replays</h2>
+    <figure id="replay-jumps" class="dc-figure"><img src="media/guide_replay_jumps.gif" alt="Animation: N jumps from one marked replay to the next" loading="lazy">
+      <figcaption><b>N</b> jumps to the next marked replay and <b>B</b> back; the reticle locks onto it and playback slows to 0.1×, so <b>Space</b> plays it. The <b>replays</b> button lists all 49 with their scores.</figcaption></figure>
+  </section>
+
+  <section class="dc-section" id="keys">
+    <h2>9. Keys</h2>
+    <table class="keys">
+      <tr><td>← →</td><td>move the reticle by the step size</td></tr>
+      <tr><td>1 2 3</td><td>step size 5 ms / 100 ms / 500 ms</td></tr>
+      <tr><td>↑ ↓</td><td>widen / narrow the reticle</td></tr>
+      <tr><td>Z X A</td><td>zoom the bottom range in / out / back to 150 s</td></tr>
+      <tr><td>Space</td><td>play / pause</td></tr>
+      <tr><td>[ ]</td><td>slower / faster playback</td></tr>
+      <tr><td>, .</td><td>previous / next lap</td></tr>
+      <tr><td>L</td><td>lock the reticle window</td></tr>
+      <tr><td>G</td><td>show / hide the marked replays</td></tr>
+      <tr><td>N B</td><td>next / previous marked replay</td></tr>
+      <tr><td>O</td><td>zoom 2d: instant / range</td></tr>
+      <tr><td>R</td><td>show the true position</td></tr>
+      <tr><td>D</td><td>decoded peak dot on the behavior video</td></tr>
+      <tr><td>C</td><td>decode each map separately</td></tr>
+      <tr><td>Shift + W</td><td>3 context wheel maps</td></tr>
+      <tr><td>H</td><td>hide the 2D decode on the wheel</td></tr>
+      <tr><td>?</td><td>all keys, inside the browser</td></tr>
+    </table>
+  </section>
+
+  <section class="dc-section">
+    <div class="paper-links"><a class="to-official" href="https://briansciences.com/tadsbrowser/">Launch the browser</a></div>
+    <p class="meta">Works best on a laptop or desktop. The first load downloads about 9 MB.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Brian Lustig</p>
+</footer>
+<script>
+  // Click any figure image to view it large; close with the x, a click outside, or Esc.
+  (function () {
+    const imgs = document.querySelectorAll(".dc-figure img, .person-figure img, .signature.photo img:not(#home-photo)");
+    if (!imgs.length) return;
+    const box = document.createElement("div");
+    box.className = "lightbox";
+    box.innerHTML = '<button class="lightbox-close" aria-label="Close">&times;</button><div class="lightbox-body"><img alt=""><div class="lightbox-caption"></div></div>';
+    document.body.appendChild(box);
+    const big = box.querySelector("img");
+    const cap = box.querySelector(".lightbox-caption");
+    const close = () => box.classList.remove("open");
+    imgs.forEach(img => {
+      img.classList.add("zoomable");
+      img.addEventListener("click", () => {
+        big.src = img.dataset.full || img.currentSrc || img.src;          // data-full = higher-resolution file, if given
+        const fc = img.closest("figure")?.querySelector("figcaption");     // a figure's legend shows under the image
+        cap.innerHTML = fc ? fc.innerHTML : "";
+        cap.hidden = !fc;
+        box.classList.add("open");
+      });
+    });
+    box.addEventListener("click", e => { if (e.target === box || e.target.classList.contains("lightbox-close")) close(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  })();
+</script>
+<script src="js/viewtoggle.js?v=e5f2313f"></script>  
+</body>
+</html>
