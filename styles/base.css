@@ -327,7 +327,7 @@ body:has(.home-page) .header-bar, body:has(.home-page) .wordmark { display: none
 .dc:has(.page-head .meta a[href="research.html"]) .page-head {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 36px; align-items: start; }
 .dc:has(.page-head .meta a[href="research.html"]) .page-head > * { grid-column: 1; }
-.dc:has(.page-head .meta a[href="research.html"]) .page-head > .dc-figure { grid-column: 2; grid-row: 1 / span 6; margin: 0; }
+.dc:has(.page-head .meta a[href="research.html"]) .page-head > .dc-figure { grid-column: 2; grid-row: 2 / span 5; margin: 5px 0 0; }   /* top lines up with the title text */
 .dc:has(.page-head .meta a[href="research.html"]) .page-head .dc-figure img { max-height: 420px; max-width: min(460px, 42vw); }
 @media (max-width: 760px) {
   .dc:has(.page-head .meta a[href="research.html"]) .page-head { grid-template-columns: 1fr; }

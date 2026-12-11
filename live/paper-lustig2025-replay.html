@@ -7,7 +7,7 @@
 <title>Signatures of remote planning in hippocampal replay · Brian Lustig</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Fraunces:opsz,wght@9..144,400;9..144,700&display=swap">
-<link rel="stylesheet" href="styles/base.css?v=1c78f9ed">
+<link rel="stylesheet" href="styles/base.css?v=87db41f4">
 <link id="theme" rel="stylesheet" href="styles/a-notebook.css?v=a922740d">
 </head>
 <body>
@@ -58,15 +58,65 @@
       episodic forethought. Episodic memory lets us recall past experiences internally: a kind of mental time travel
       to any distant time or place we've experienced. That same ability can be turned toward the future, imagining
       plans by applying mental time travel to what hasn't happened yet.</p>
+    <hr style="border: 0; border-top: 1px solid var(--rule, #ddd); margin: 36px 0;">
     <figure class="dc-figure"><img src="img/papers/replay_immediate-vs-episodic-planning.jpg" alt="Cartoon: a man in his kitchen imagining opening the fridge (immediate planning) versus imagining leaving the house and getting into his car (episodic forethought)"></figure>
+    <hr style="border: 0; border-top: 1px solid var(--rule, #ddd); margin: 36px 0;">
     <div class="supp-videos">
-      <figure class="dc-figure"><video controls playsinline preload="none" poster="media/replay_supp1_trial_poster.jpg"><source src="media/replay_supp1_trial.mp4" type="video/mp4"></video>
-        <figcaption><b>Video 1.</b> An example left-to-center arm trial from the three-arm delayed sequence (TADS) task, 1× speed.</figcaption></figure>
-      <figure class="dc-figure"><video controls playsinline preload="none" poster="media/replay_supp_decoding_extended_poster.jpg"><source src="media/replay_supp_decoding_extended.mp4" type="video/mp4"></video>
-        <figcaption><b>Video 2.</b> Behavior in TADS projected onto seven linear maps, Bayesian decoding, and an example of remote replay. An extended version that didn't make it into the paper.</figcaption></figure>
-      <figure class="dc-figure"><video controls playsinline preload="none" poster="media/replay_supp3_remote_replay_poster.jpg"><source src="media/replay_supp3_remote_replay.mp4" type="video/mp4"></video>
-        <figcaption><b>Video 3.</b> An example remote replay at the center arm end that predicts the next chosen arm.</figcaption></figure>
+      <figure class="dc-figure"><video autoplay loop muted playsinline poster="media/tads_task_animation_poster.png" style="image-rendering: pixelated; background: #fff"><source src="media/tads_task_animation_loop.mp4" type="video/mp4"></video>
+        <figcaption>A cartoon of the TADS task, shown first without and then with decoding. The decoding is simulated.</figcaption></figure>
     </div>
+    <hr style="border: 0; border-top: 1px solid var(--rule, #ddd); margin: 36px 0;">
+    <h3 style="font-family: var(--font-ui); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 10px;">Supplementary movies from the draft</h3>
+    <div class="media-carousel" tabindex="0" aria-label="Supplementary movies (use the arrows)">
+      <div class="mc-stage">
+        <figure class="mc-slide"><video controls playsinline preload="none" poster="media/replay_supp1_trial_poster.jpg"><source src="media/replay_supp1_trial.mp4" type="video/mp4"></video>
+          <figcaption><b>Video 1.</b> An example left-to-center arm trial from the three-arm delayed sequence (TADS) task, 1× speed.</figcaption></figure>
+        <figure class="mc-slide"><video controls playsinline preload="none" poster="media/replay_supp_decoding_extended_poster.jpg"><source src="media/replay_supp_decoding_extended.mp4" type="video/mp4"></video>
+          <figcaption><b>Video 2.</b> Behavior in TADS projected onto seven linear maps, Bayesian decoding, and an example of remote replay. An extended version that didn't make it into the paper.</figcaption></figure>
+        <figure class="mc-slide"><video controls playsinline preload="none" poster="media/replay_supp3_remote_replay_poster.jpg"><source src="media/replay_supp3_remote_replay.mp4" type="video/mp4"></video>
+          <figcaption><b>Video 3.</b> An example remote replay at the center arm end that predicts the next chosen arm.</figcaption></figure>
+      </div>
+      <div class="mc-nav"><button class="mc-arrow mc-prev" aria-label="Previous">&#8249;</button><span class="mc-dots"></span><span class="mc-count"></span><button class="mc-arrow mc-next" aria-label="Next">&#8250;</button></div>
+    </div>
+    <style>
+      .media-carousel { margin: 0 0 8px; outline: none; }
+      .mc-stage { position: relative; max-width: 760px; }
+      .mc-slide { display: none; margin: 0; }
+      .mc-slide.on { display: block; }
+      .mc-slide img, .mc-slide video { display: block; width: 100%; height: auto; }
+      .mc-slide video:not([data-auto]) { background: #000; }
+      .mc-slide figcaption { font-family: var(--font-ui); font-size: 0.85rem; color: var(--muted); padding: 8px 2px 0; min-height: 2.6em; }
+      .mc-tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+      .mc-arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #bbb; background: #fff; color: #222;
+        font-size: 30px; line-height: 38px; padding: 0; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+      .mc-arrow:hover { background: #f0f0f0; border-color: #888; }
+      .mc-nav { max-width: 760px; display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 14px; }
+      .mc-dots button { width: 13px; height: 13px; border-radius: 50%; border: 0; margin: 0 5px; padding: 0; background: #c4c4c4; cursor: pointer; }
+      .mc-dots button.on { background: #444; }
+      .mc-count { font-family: var(--font-ui); font-size: 0.95rem; color: #444; min-width: 2.6em; text-align: center; }
+    </style>
+    <script>
+    (() => {
+      const root = document.currentScript.previousElementSibling.previousElementSibling;
+      const slides = [...root.querySelectorAll('.mc-slide')], dots = root.querySelector('.mc-dots'), count = root.querySelector('.mc-count');
+      let i = 0;
+      slides.forEach((_, k) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Show ' + (k + 1)); b.onclick = () => show(k); dots.append(b); });
+      function show(k) {
+        i = (k + slides.length) % slides.length;
+        slides.forEach((s, k2) => { s.classList.toggle('on', k2 === i); const v = s.querySelector('video'); if (v && k2 !== i) v.pause(); });
+        [...dots.children].forEach((b, k2) => b.classList.toggle('on', k2 === i));
+        count.textContent = (i + 1) + ' / ' + slides.length;
+        const v = slides[i].querySelector('video[data-auto]'); if (v) v.play().catch(() => {});
+      }
+      root.querySelector('.mc-prev').onclick = () => show(i - 1);
+      root.querySelector('.mc-next').onclick = () => show(i + 1);
+      root.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+      let x0 = null;
+      root.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      root.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+      show(0);
+    })();
+    </script>
   </section>
 
   <section class="dc-section">
